@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122c41"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>第4堂 練習6｜新北｜三份工單遇到同一管線編號</title>
+<style>
+*{box-sizing:border-box}body{--accent:#175492;--ink:#122c41;--muted:#405c74;--soft:#e7f2ff;--line:#c8d8e4;margin:0;background:#dfe6ed;color:#152b41;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:510px;margin:auto;min-height:100vh;min-height:100svh;background:#fff;box-shadow:0 0 25px #18293522;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+button,input{font:inherit;max-width:100%;min-width:0;border:1px solid #9eb6c9;background:#fff;color:#153755;border-radius:8px;padding:9px;min-height:46px;touch-action:manipulation}button{cursor:pointer;font-weight:650;line-height:1.38}button:focus-visible,input:focus-visible{outline:3px solid #df8015;outline-offset:2px}button:active{filter:brightness(.9)}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}button[aria-pressed=true]:before{content:'✓ ';font-size:.9em}
+.top{display:flex;align-items:center;background:var(--ink);color:white;gap:7px;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;font-size:14px}.top span{margin-right:auto}.top button{font-size:14px;min-height:40px;background:transparent;color:white;border:1px solid #7894a9;padding:6px 11px}
+header{background:linear-gradient(#fbfdff,#d9ebfc);padding:12px 16px 14px;border-bottom:1px solid #bbd5ed}header small{font-size:13px;color:#365571;font-weight:650}h1{font-size:21px;line-height:1.4;margin:4px 0 0;letter-spacing:-.025em;text-wrap:balance}h2{font-size:16px;margin:16px 0 8px;padding-left:9px;border-left:4px solid #2e80b3;line-height:1.5;color:var(--accent)}
+nav{display:flex;gap:8px;margin:12px 14px 0}nav span{flex:1;font-size:14px;color:#49627a;border-top:4px solid #dae3eb;padding-top:6px}nav .now{color:var(--accent);border-color:var(--accent);font-weight:bold}nav .done{color:#0a6455;border-color:#168676}
+form{padding:0 14px 10px}.intro{margin:13px 0 10px;font-size:16px}.tip,figcaption{font-size:14px;line-height:1.45;color:var(--muted)}.tip{margin:9px 0}.desc{background:#edf5fc;border-radius:8px;padding:10px 12px;margin:8px 0}.desc strong,b{color:var(--accent)}figure{margin:9px 0;padding:6px;background:#f5f8fb;border:1px solid #d6e2ec;border-radius:10px}figcaption{padding:4px 4px 2px}svg{display:block;width:100%;height:auto}svg text{font-family:Arial,"Microsoft JhengHei",sans-serif}.choices{display:grid;gap:7px}.choices button{text-align:left;position:relative;padding:11px}.choices.flex{grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr))}.choices.flex button{text-align:center;padding:8px 3px}.multi button{padding-left:37px}.multi button:before{content:'';position:absolute;display:grid;place-items:center;left:10px;top:50%;transform:translateY(-50%);border:1px solid #7996ac;width:16px;height:16px;border-radius:4px}.multi button[aria-pressed=true]:before{content:'✓';border-color:white;font-size:13px}.choices.pair{grid-template-columns:1fr 1fr}.choices.pair button{text-align:center}
+.nr,.ruler{display:flex;align-items:center;gap:9px;padding:6px 0}.nr+.nr{border-top:1px solid #e1eaf1}.nr span{flex:1;font-weight:600}.nr input{width:38%;flex:none;text-align:right;border-color:#7d99b2;font-weight:600}.nr i{font:inherit;color:var(--muted);min-width:1.4em}.ruler label{text-align:center;flex:1;min-width:0}.ruler input{display:block;min-height:34px;width:100%;padding:0;accent-color:var(--accent);margin:0}.ruler output{color:var(--accent);font-size:20px;font-weight:700;display:block}.ruler button{width:48px;font-size:20px}.ruler button:disabled{opacity:.48}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;overflow:hidden;border:1px solid var(--line);border-radius:8px}td,th{padding:8px 4px;text-align:center}thead th{background:#234c70;color:white;font-weight:600}tbody tr:nth-child(2n){background:#eef5fb}tbody th{color:#18476e}table .left{text-align:left}
+.buttons{display:flex;gap:8px;margin-top:15px}.primary{background:var(--accent);color:white;border-color:var(--accent);padding:12px;flex:1}.buttons button{min-height:48px}.alert{color:#7c330b;background:#fff3da;border-left:4px solid #c45a1f;padding:10px;margin-top:10px}.ok{padding:12px 13px;color:#075f51;background:#daf4eb;border-radius:9px;margin:14px 0;font-size:17px;font-weight:bold}.ok b{color:inherit}.result{line-height:1.7}p{margin:10px 0}footer{text-align:center;font-size:13px;color:#49647b;margin:9px 14px}dialog{width:min(94%,480px);max-height:92vh;max-height:92dvh;border:0;border-radius:14px;padding:14px;color:var(--ink)}dialog::backdrop{background:#071623c7}dialog h2{margin-top:0}dialog button{width:100%}dialog .magnify{overflow:auto;width:100%;max-height:60vh;max-height:60dvh;background:#f7f9fb;border:1px solid #ccdae6}dialog .magnify svg{width:162%;min-width:470px;max-width:none}dialog button{margin-top:12px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pics figure{margin:0;padding:5px}.pics button{margin-top:5px;width:100%;padding:7px;font-size:15px}.pics figcaption{font-weight:bold;text-align:center;padding:3px;color:#193c5a}.map{position:relative}.pin{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:4px;background:#fff;border:2px solid var(--accent);border-radius:50%;box-shadow:0 1px 6px #102c3855}.pin[aria-pressed=true]{background:#994314;border-color:#fff}.pin[aria-pressed=true]:before{content:''}.map .pin[aria-pressed=true]{outline:3px solid #ad4816;outline-offset:2px}
+@media(max-width:360px){form{padding:0 10px 8px}header{padding:10px 12px}nav{margin:10px 10px 0;gap:4px}.top{padding-left:9px;padding-right:9px;gap:5px}.top button{padding:4px 8px}.top,nav span{font-size:13px}table{font-size:14px}h1{font-size:20px}.pics button{font-size:14px;padding:5px}}
+</style></head>
+<body><main><div class="top"><span>練習 6 · 模擬不送件</span><button id="work">工作單</button><button id="reset">重做</button></div>
+<header><small>第4堂　／　新北　／　練習6</small><h1 tabindex="-1">三份工單遇到同一管線編號</h1></header><div style="padding:8px 14px;font-size:14px;color:#145066;background:#eef6f6">「給水01」是資料庫裡的管線識別碼。</div>
+<nav aria-label="作業進度"></nav><form novalidate autocomplete="off"></form>
+<footer>本頁為教學模擬，不會上傳或儲存個人資料。</footer></main>
+<dialog aria-labelledby="popTitle"><h2 id="popTitle"></h2><div id="pop"></div><button class="primary" id="close">關閉</button></dialog>
+<script>
+'use strict';
+const data={"id":35,"title":"三張工單都用識別碼「給水01」，怎麼處理？","task":"管線識別碼「給水01」已存在於資料庫。依各工單的設備身分，分別決定修改既有、新增或先查證，再處理識別碼與後續檢核。","steps":[{"name":"分派工單","desc":"資料庫已有識別碼「給水01」。讀完三張工單，分別選擇下一步。","markup":"<div class=\"desc\"><strong>工單甲　／　給水01</strong><br>確認是同一條舊管，只修正屬性。</div><div class=\"choices flex\"><button type=\"button\" data-key=\"a\" data-val=\"edit\" aria-pressed=\"false\">修改既有</button><button type=\"button\" data-key=\"a\" data-val=\"add\" aria-pressed=\"false\">新增</button><button type=\"button\" data-key=\"a\" data-val=\"hold\" aria-pressed=\"false\">先查證</button></div><div class=\"desc\"><strong>工單乙　／　給水01</strong><br>另外鋪設一條新管，卻填了已用過的 給水01。</div><div class=\"choices flex\"><button type=\"button\" data-key=\"b\" data-val=\"edit\" aria-pressed=\"false\">修改既有</button><button type=\"button\" data-key=\"b\" data-val=\"add\" aria-pressed=\"false\">新增</button><button type=\"button\" data-key=\"b\" data-val=\"hold\" aria-pressed=\"false\">先查證</button></div><div class=\"desc\"><strong>工單丙　／　給水01</strong><br>只有同碼提示，尚未確認實際是哪條管。</div><div class=\"choices flex\"><button type=\"button\" data-key=\"c\" data-val=\"edit\" aria-pressed=\"false\">修改既有</button><button type=\"button\" data-key=\"c\" data-val=\"add\" aria-pressed=\"false\">新增</button><button type=\"button\" data-key=\"c\" data-val=\"hold\" aria-pressed=\"false\">先查證</button></div>","action":"核對三張工單"},{"name":"檢查識別碼","desc":"甲編修原物件，延續 給水01 的履歷。請完成乙、丙的處置，避免錯連或重複。","markup":"<h2>乙：新增管線前後怎麼做？</h2><div class=\"choices \"><button type=\"button\" data-key=\"newid\" data-val=\"random\" aria-pressed=\"false\">直接在 給水01 後加字尾，上傳碰運氣</button><button type=\"button\" data-key=\"newid\" data-val=\"verify\" aria-pressed=\"false\">核對可用的唯一識別碼，新增後重新匯出、檢核</button><button type=\"button\" data-key=\"newid\" data-val=\"overwrite\" aria-pressed=\"false\">沿用 給水01 覆寫舊設備</button></div><h2>丙：要查哪些資料？（可複選）</h2><div class=\"choices multi \"><button type=\"button\" data-key=\"check\" data-val=\"job\" aria-pressed=\"false\">工單與實際位置</button><button type=\"button\" data-key=\"check\" data-val=\"photo\" aria-pressed=\"false\">原圖資和現場照片</button><button type=\"button\" data-key=\"check\" data-val=\"name\" aria-pressed=\"false\">用檔名尾碼代替設備身分</button></div>","action":"核對處置"}],"resolve":"<table><thead><tr><th scope=\"col\">工單</th><th scope=\"col\">處理</th><th scope=\"col\">識別碼與紀錄</th></tr></thead><tbody><tr><th scope=\"row\">甲</th><td>修改既有</td><td>延用 給水01 履歷</td></tr><tr><th scope=\"row\">乙</th><td>新增</td><td>先核對唯一新碼</td></tr><tr><th scope=\"row\">丙</th><td>先查證</td><td>核實設備再處理</td></tr></tbody></table><p>同碼提示是查證線索。釐清後再檢查位置、尺寸、埋深和照片，按規定重新匯出並檢核 GML。</p>"};
+const $=s=>document.querySelector(s),form=$('form'),dialog=$('dialog');
+let i=0,historyLab=[];
+const group=k=>[...form.querySelectorAll('[data-key="'+k+'"]')];
+function num(s){let a=String(s??'').trim().normalize('NFKC').replace(',','.');return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(a)?Number(a):NaN}
+const eq=(s,goal)=>Math.abs(num(s)-goal)<1e-8;
+const exact=(s,keys)=>s&&s.split(' ').sort().join(' ')==keys.split(' ').sort().join(' ');
+function values(){
+ const v=Object.fromEntries(new FormData(form));
+ for(const b of form.querySelectorAll('[aria-pressed=true]')){
+  const k=b.dataset.key;v[k]=v[k]?v[k]+' '+b.dataset.val:b.dataset.val;
+ }return v;
+}
+function popup(title,html){$('#popTitle').textContent=title;$('#pop').innerHTML=html;dialog.showModal();dialog.scrollTop=0;$('#close').focus({preventScroll:true})}
+$('#work').onclick=()=>popup('本次工作',data.task);
+$('#close').onclick=()=>dialog.close();
+function start(){i=0;historyLab=[];render(true)}
+$('#reset').onclick=start;
+function render(move=false){
+ const s=data.steps[i];
+ $('nav').innerHTML=data.steps.map((st,j)=>'<span '+(i===j?'aria-current="step"':'')+' class="'+(j===i?'now':j<i?'done':'')+'">'+(j<i?'✓ ':j+1+' ')+st.name+'</span>').join('');
+ if(!s){
+  form.innerHTML='<div class="ok" role="status">✓ 已完成本題</div><div class="result">'+data.resolve+'</div><div class="buttons"><button type="button" id="review">回看作答</button><button type="button" class="primary" id="again">重新操作</button></div>';
+  $('#again').onclick=start;$('#review').onclick=()=>{i--;render(true)};
+ }else{
+  form.innerHTML='<p class="intro">'+s.desc+'</p>'+s.markup+'<div class="buttons">'+(i?'<button type="button" id="prev">上一步</button>':'')+'<button class="primary" id="go" type="submit">'+s.action+'</button></div><div hidden role="alert" id="feedback" class="alert" tabindex="-1"></div>';
+  if(i)$('#prev').onclick=()=>{historyLab[i]=values();i--;render(true)};
+  for(const [k,v] of Object.entries(historyLab[i]||{})){
+   if(form.elements.namedItem(k))form.elements.namedItem(k).value=v;
+   else group(k).forEach(b=>b.setAttribute('aria-pressed',String(v.split(' ').includes(b.dataset.val))));
+  }
+  update();
+ }
+ if(move){$('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function update(){
+ $('#feedback').hidden=true;
+ const slider=$('input[type=range]');
+ if(slider){
+  $('#value').textContent=slider.value+' m';
+  for(const b of form.querySelectorAll('[data-shift]'))b.disabled=+slider.value===+(+b.dataset.shift<0?slider.min:slider.max);
+ }
+ const v=values();
+ switch(i){case 0:{;break;}
+case 1:{;break;}}
+}
+form.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.zoom){
+  const picture=b.closest('figure');
+  popup('取景'+b.dataset.zoom+'｜放大檢視','<div class="magnify">'+picture.querySelector('svg').outerHTML+'</div><p class="tip">滑動查看細節，示意圖非現場照片。</p>');const wrap=$('.magnify');wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)/2;
+ }else if(b.dataset.shift){
+  const slider=$('input[type=range]');slider.value=+slider.value+Number(b.dataset.shift);update();
+ }else if(b.dataset.key){
+  const multi=b.closest('.multi')||b.closest('.map'),was=b.getAttribute('aria-pressed')==='true';
+  if(!multi)group(b.dataset.key).forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',String(!multi||!was));update();
+ }
+});
+form.addEventListener('input',update);
+function check(v){switch(i){case 0:{if(v.a!=='edit')return '甲已確認為同一條舊管，原有履歷要接得下去。請再看甲的處理方式。';if(v.b!=='add')return '乙已確認是另一條新管，不可覆寫舊管。先決定設備該新增或編修，再處理識別碼。';if(v.c!=='hold')return '丙只有重碼提示，無法判定是新管或舊管。請保留現狀，核對設備身分。';break;}
+case 1:{if(v.newid!=='verify')return '新增前要核對唯一性，不要靠加字尾猜測可用編碼，或借用原管的 給水01。';if((v.check||'').includes('name'))return '檔名尾碼不等於設備識別碼，也不能證明是哪條管。';if(!exact(v.check,'job photo'))return '請把案件與位置、原圖資及照片一起對回同一設備。';break;}}}
+form.onsubmit=e=>{
+ e.preventDefault();if(!data.steps[i])return;
+ const v=values(),msg=check(v);
+ if(msg){const el=$('#feedback');el.textContent=msg;el.hidden=false;el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});return}
+ historyLab[i]=v;i++;render(true);
+};
+render();
+</script></body></html>

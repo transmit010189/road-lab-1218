@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122c41"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>第4堂 練習4｜桃園｜比較支線兩端管頂高程</title>
+<style>
+*{box-sizing:border-box}body{--accent:#175492;--ink:#122c41;--muted:#405c74;--soft:#e7f2ff;--line:#c8d8e4;margin:0;background:#dfe6ed;color:#152b41;font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:510px;margin:auto;min-height:100vh;min-height:100svh;background:#fff;box-shadow:0 0 25px #18293522;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+button,input{font:inherit;max-width:100%;min-width:0;border:1px solid #9eb6c9;background:#fff;color:#153755;border-radius:8px;padding:9px;min-height:46px;touch-action:manipulation}button{cursor:pointer;font-weight:650;line-height:1.38}button:focus-visible,input:focus-visible{outline:3px solid #df8015;outline-offset:2px}button:active{filter:brightness(.9)}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}button[aria-pressed=true]:before{content:'✓ ';font-size:.9em}
+.top{display:flex;align-items:center;background:var(--ink);color:white;gap:7px;padding:calc(5px + env(safe-area-inset-top)) 12px 5px;font-size:14px}.top span{margin-right:auto}.top button{font-size:14px;min-height:40px;background:transparent;color:white;border:1px solid #7894a9;padding:6px 11px}
+header{background:linear-gradient(#fbfdff,#d9ebfc);padding:12px 16px 14px;border-bottom:1px solid #bbd5ed}header small{font-size:13px;color:#365571;font-weight:650}h1{font-size:21px;line-height:1.4;margin:4px 0 0;letter-spacing:-.025em;text-wrap:balance}h2{font-size:16px;margin:16px 0 8px;padding-left:9px;border-left:4px solid #2e80b3;line-height:1.5;color:var(--accent)}
+nav{display:flex;gap:8px;margin:12px 14px 0}nav span{flex:1;font-size:14px;color:#49627a;border-top:4px solid #dae3eb;padding-top:6px}nav .now{color:var(--accent);border-color:var(--accent);font-weight:bold}nav .done{color:#0a6455;border-color:#168676}
+form{padding:0 14px 10px}.intro{margin:13px 0 10px;font-size:16px}.tip,figcaption{font-size:14px;line-height:1.45;color:var(--muted)}.tip{margin:9px 0}.desc{background:#edf5fc;border-radius:8px;padding:10px 12px;margin:8px 0}.desc strong,b{color:var(--accent)}figure{margin:9px 0;padding:6px;background:#f5f8fb;border:1px solid #d6e2ec;border-radius:10px}figcaption{padding:4px 4px 2px}svg{display:block;width:100%;height:auto}svg text{font-family:Arial,"Microsoft JhengHei",sans-serif}.choices{display:grid;gap:7px}.choices button{text-align:left;position:relative;padding:11px}.choices.flex{grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr))}.choices.flex button{text-align:center;padding:8px 3px}.multi button{padding-left:37px}.multi button:before{content:'';position:absolute;display:grid;place-items:center;left:10px;top:50%;transform:translateY(-50%);border:1px solid #7996ac;width:16px;height:16px;border-radius:4px}.multi button[aria-pressed=true]:before{content:'✓';border-color:white;font-size:13px}.choices.pair{grid-template-columns:1fr 1fr}.choices.pair button{text-align:center}
+.nr,.ruler{display:flex;align-items:center;gap:9px;padding:6px 0}.nr+.nr{border-top:1px solid #e1eaf1}.nr span{flex:1;font-weight:600}.nr input{width:38%;flex:none;text-align:right;border-color:#7d99b2;font-weight:600}.nr i{font:inherit;color:var(--muted);min-width:1.4em}.ruler label{text-align:center;flex:1;min-width:0}.ruler input{display:block;min-height:34px;width:100%;padding:0;accent-color:var(--accent);margin:0}.ruler output{color:var(--accent);font-size:20px;font-weight:700;display:block}.ruler button{width:48px;font-size:20px}.ruler button:disabled{opacity:.48}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;overflow:hidden;border:1px solid var(--line);border-radius:8px}td,th{padding:8px 4px;text-align:center}thead th{background:#234c70;color:white;font-weight:600}tbody tr:nth-child(2n){background:#eef5fb}tbody th{color:#18476e}table .left{text-align:left}
+.buttons{display:flex;gap:8px;margin-top:15px}.primary{background:var(--accent);color:white;border-color:var(--accent);padding:12px;flex:1}.buttons button{min-height:48px}.alert{color:#7c330b;background:#fff3da;border-left:4px solid #c45a1f;padding:10px;margin-top:10px}.ok{padding:12px 13px;color:#075f51;background:#daf4eb;border-radius:9px;margin:14px 0;font-size:17px;font-weight:bold}.ok b{color:inherit}.result{line-height:1.7}p{margin:10px 0}footer{text-align:center;font-size:13px;color:#49647b;margin:9px 14px}dialog{width:min(94%,480px);max-height:92vh;max-height:92dvh;border:0;border-radius:14px;padding:14px;color:var(--ink)}dialog::backdrop{background:#071623c7}dialog h2{margin-top:0}dialog button{width:100%}dialog .magnify{overflow:auto;width:100%;max-height:60vh;max-height:60dvh;background:#f7f9fb;border:1px solid #ccdae6}dialog .magnify svg{width:162%;min-width:470px;max-width:none}dialog button{margin-top:12px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pics figure{margin:0;padding:5px}.pics button{margin-top:5px;width:100%;padding:7px;font-size:15px}.pics figcaption{font-weight:bold;text-align:center;padding:3px;color:#193c5a}.map{position:relative}.pin{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;padding:4px;background:#fff;border:2px solid var(--accent);border-radius:50%;box-shadow:0 1px 6px #102c3855}.pin[aria-pressed=true]{background:#994314;border-color:#fff}.pin[aria-pressed=true]:before{content:''}.map .pin[aria-pressed=true]{outline:3px solid #ad4816;outline-offset:2px}
+@media(max-width:360px){form{padding:0 10px 8px}header{padding:10px 12px}nav{margin:10px 10px 0;gap:4px}.top{padding-left:9px;padding-right:9px;gap:5px}.top button{padding:4px 8px}.top,nav span{font-size:13px}table{font-size:14px}h1{font-size:20px}.pics button{font-size:14px;padding:5px}}
+</style></head>
+<body><main><div class="top"><span>練習 4 · 模擬不送件</span><button id="work">工作單</button><button id="reset">重做</button></div>
+<header><small>第4堂　／　桃園　／　練習4</small><h1 tabindex="-1">比較支線兩端管頂高程</h1></header>
+<nav aria-label="作業進度"></nav><form novalidate autocomplete="off"></form>
+<footer>本頁為教學模擬，不會上傳或儲存個人資料。</footer></main>
+<dialog aria-labelledby="popTitle"><h2 id="popTitle"></h2><div id="pop"></div><button class="primary" id="close">關閉</button></dialog>
+<script>
+'use strict';
+const data={"id":34,"title":"兩端埋深一樣，管線就水平嗎？","task":"桃園電信支線由 1號孔 接到 2號孔。兩點採用同一高程基準，地盤高分別為 12.40 m、12.10 m，埋深都是 0.85 m，管徑 100 mm。算出兩端管頂高程，指出較低一端與高差。","steps":[{"name":"算管頂","desc":"電信支線 1號孔 → 2號孔，兩端埋深都是 <b>0.85 m</b>，管徑 100 mm。請分別換算兩端管頂高程。","markup":"<figure><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"1號孔 地盤高 12.40 m，2號孔 地盤高 12.10 m，兩點埋深同為 0.85 m。\" viewBox=\"0 0 340 196\"><title>1號孔 地盤高 12.40 m，2號孔 地盤高 12.10 m，兩點埋深同為 0.85 m。</title><rect x=\"4\" y=\"4\" width=\"332\" height=\"188\" fill=\"#e6f3fa\"/><path d=\"M4 38L336 79V192H4Z\" fill=\"#ecdfc5\"/><path d=\"M4 38L336 79\" fill=\"none\" stroke=\"#5b6768\" stroke-width=\"6\" /><path d=\"M4 120L336 161\" fill=\"none\" stroke=\"#487284\" stroke-width=\"15\" /><path d=\"M4 112L336 153\" fill=\"none\" stroke=\"#174971\" stroke-width=\"3\" /><path d=\"M72 46v74m-5 -69l5 -5l5 5m-10 64l5 5l5 -5\" fill=\"none\" stroke=\"#8a3f13\" stroke-width=\"2\" /><text x=\"72\" y=\"90\" text-anchor=\"middle\" fill=\"#843b0f\" font-size=\"15\" stroke=\"#ecdfc5\" stroke-width=\"5\" paint-order=\"stroke\" font-weight=\"700\">0.85 m</text><circle cx=\"72\" cy=\"120\" r=\"4\" fill=\"#112e47\"/><text x=\"72\" y=\"34\" text-anchor=\"middle\" fill=\"#153853\" font-size=\"15\" font-weight=\"700\">1號孔   12.40 m</text><text x=\"72\" y=\"148\" text-anchor=\"middle\" fill=\"#153853\" font-size=\"16\" font-weight=\"700\">？ m</text><path d=\"M268 71v74m-5 -69l5 -5l5 5m-10 64l5 5l5 -5\" fill=\"none\" stroke=\"#8a3f13\" stroke-width=\"2\" /><text x=\"268\" y=\"115\" text-anchor=\"middle\" fill=\"#843b0f\" font-size=\"15\" stroke=\"#ecdfc5\" stroke-width=\"5\" paint-order=\"stroke\" font-weight=\"700\">0.85 m</text><circle cx=\"268\" cy=\"145\" r=\"4\" fill=\"#112e47\"/><text x=\"268\" y=\"59\" text-anchor=\"middle\" fill=\"#153853\" font-size=\"15\" font-weight=\"700\">2號孔   12.10 m</text><text x=\"268\" y=\"173\" text-anchor=\"middle\" fill=\"#153853\" font-size=\"16\" font-weight=\"700\">？ m</text><text x=\"171\" y=\"39\" text-anchor=\"middle\" fill=\"#3d4d50\" font-size=\"14\" font-weight=\"700\">地盤面</text><text x=\"171\" y=\"123\" text-anchor=\"middle\" fill=\"#143752\" font-size=\"15\" font-weight=\"700\">管頂</text></svg><figcaption>縱斷面示意，同一高程基準，非等比例。</figcaption></figure><label class=\"nr\"><span>1號孔 管頂高程</span><input type=\"text\" inputmode=\"decimal\" autocapitalize=\"off\" autocomplete=\"off\" maxlength=\"12\" name=\"a\" value=\"\" aria-label=\"1號孔 管頂高程，m\" placeholder=\"請填值\"><i>m</i></label><label class=\"nr\"><span>2號孔 管頂高程</span><input type=\"text\" inputmode=\"decimal\" autocapitalize=\"off\" autocomplete=\"off\" maxlength=\"12\" name=\"b\" value=\"\" aria-label=\"2號孔 管頂高程，m\" placeholder=\"請填值\"><i>m</i></label><p class=\"tip\">管頂高程 ＝ 同點地盤高 − 埋深。</p>","action":"核對管頂高程"},{"name":"比高差","desc":"兩端高程已核對。請判斷哪一端較低，再填兩端管頂高程的差值。","markup":"<figure><svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"兩端管頂高程比較，虛線從 1號孔 管頂水平投向 2號孔。\" viewBox=\"0 0 340 140\"><title>兩端管頂高程比較，虛線從 1號孔 管頂水平投向 2號孔。</title><rect x=\"5\" y=\"5\" width=\"330\" height=\"130\" fill=\"#eef4f9\"/><path d=\"M54 51H301\" fill=\"none\" stroke=\"#497597\" stroke-width=\"2\" stroke-dasharray=\"7 4\"/><path d=\"M54 51L250 91\" fill=\"none\" stroke=\"#386880\" stroke-width=\"8\" /><circle cx=\"54\" cy=\"51\" r=\"6\" fill=\"#0d3658\"/><circle cx=\"250\" cy=\"91\" r=\"6\" fill=\"#0d3658\"/><path d=\"M290 51V91m-5 -35l5 -5l5 5m-10 30l5 5l5 -5\" fill=\"none\" stroke=\"#a54b13\" stroke-width=\"2\" /><text x=\"76\" y=\"32\" text-anchor=\"middle\" fill=\"#183954\" font-size=\"15\" font-weight=\"700\">1號孔  11.55 m</text><text x=\"241\" y=\"117\" text-anchor=\"middle\" fill=\"#183954\" font-size=\"15\" font-weight=\"700\">2號孔  11.25 m</text><text x=\"310\" y=\"76\" text-anchor=\"middle\" fill=\"#a54b13\" font-size=\"18\" font-weight=\"700\">？</text></svg><figcaption>虛線是由 1號孔 管頂引出的水平參考線。</figcaption></figure><h2>哪端管頂較低？</h2><div class=\"choices flex\"><button type=\"button\" data-key=\"low\" data-val=\"a\" aria-pressed=\"false\">1號孔</button><button type=\"button\" data-key=\"low\" data-val=\"b\" aria-pressed=\"false\">2號孔</button><button type=\"button\" data-key=\"low\" data-val=\"same\" aria-pressed=\"false\">兩端等高</button></div><label class=\"nr\"><span>管頂高差（取正值）</span><input type=\"text\" inputmode=\"decimal\" autocapitalize=\"off\" autocomplete=\"off\" maxlength=\"12\" name=\"delta\" value=\"\" aria-label=\"管頂高差（取正值），m\" placeholder=\"請填值\"><i>m</i></label>","action":"核對縱斷面"}],"resolve":"<table><thead><tr><th scope=\"col\">管頂</th><th scope=\"col\">計算（m）</th><th scope=\"col\">高程</th></tr></thead><tbody><tr><th scope=\"row\">1號孔</th><td>12.40 − 0.85</td><td>11.55 m</td></tr><tr><th scope=\"row\">2號孔</th><td>12.10 − 0.85</td><td>11.25 m</td></tr></tbody></table><p><b>2號孔 管頂較低，高差 0.30 m。</b>埋深相同，兩端地盤高不同，管線並不水平。此處比較兩端管頂高程，不再扣管徑。</p>"};
+const $=s=>document.querySelector(s),form=$('form'),dialog=$('dialog');
+let i=0,historyLab=[];
+const group=k=>[...form.querySelectorAll('[data-key="'+k+'"]')];
+function num(s){let a=String(s??'').trim().normalize('NFKC').replace(',','.');return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(a)?Number(a):NaN}
+const eq=(s,goal)=>Math.abs(num(s)-goal)<1e-8;
+const exact=(s,keys)=>s&&s.split(' ').sort().join(' ')==keys.split(' ').sort().join(' ');
+function values(){
+ const v=Object.fromEntries(new FormData(form));
+ for(const b of form.querySelectorAll('[aria-pressed=true]')){
+  const k=b.dataset.key;v[k]=v[k]?v[k]+' '+b.dataset.val:b.dataset.val;
+ }return v;
+}
+function popup(title,html){$('#popTitle').textContent=title;$('#pop').innerHTML=html;dialog.showModal();dialog.scrollTop=0;$('#close').focus({preventScroll:true})}
+$('#work').onclick=()=>popup('本次工作',data.task);
+$('#close').onclick=()=>dialog.close();
+function start(){i=0;historyLab=[];render(true)}
+$('#reset').onclick=start;
+function render(move=false){
+ const s=data.steps[i];
+ $('nav').innerHTML=data.steps.map((st,j)=>'<span '+(i===j?'aria-current="step"':'')+' class="'+(j===i?'now':j<i?'done':'')+'">'+(j<i?'✓ ':j+1+' ')+st.name+'</span>').join('');
+ if(!s){
+  form.innerHTML='<div class="ok" role="status">✓ 已完成本題</div><div class="result">'+data.resolve+'</div><div class="buttons"><button type="button" id="review">回看作答</button><button type="button" class="primary" id="again">重新操作</button></div>';
+  $('#again').onclick=start;$('#review').onclick=()=>{i--;render(true)};
+ }else{
+  form.innerHTML='<p class="intro">'+s.desc+'</p>'+s.markup+'<div class="buttons">'+(i?'<button type="button" id="prev">上一步</button>':'')+'<button class="primary" id="go" type="submit">'+s.action+'</button></div><div hidden role="alert" id="feedback" class="alert" tabindex="-1"></div>';
+  if(i)$('#prev').onclick=()=>{historyLab[i]=values();i--;render(true)};
+  for(const [k,v] of Object.entries(historyLab[i]||{})){
+   if(form.elements.namedItem(k))form.elements.namedItem(k).value=v;
+   else group(k).forEach(b=>b.setAttribute('aria-pressed',String(v.split(' ').includes(b.dataset.val))));
+  }
+  update();
+ }
+ if(move){$('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function update(){
+ $('#feedback').hidden=true;
+ const slider=$('input[type=range]');
+ if(slider){
+  $('#value').textContent=slider.value+' m';
+  for(const b of form.querySelectorAll('[data-shift]'))b.disabled=+slider.value===+(+b.dataset.shift<0?slider.min:slider.max);
+ }
+ const v=values();
+ switch(i){case 0:{;break;}
+case 1:{;break;}}
+}
+form.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.zoom){
+  const picture=b.closest('figure');
+  popup('取景'+b.dataset.zoom+'｜放大檢視','<div class="magnify">'+picture.querySelector('svg').outerHTML+'</div><p class="tip">滑動查看細節，示意圖非現場照片。</p>');const wrap=$('.magnify');wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)/2;
+ }else if(b.dataset.shift){
+  const slider=$('input[type=range]');slider.value=+slider.value+Number(b.dataset.shift);update();
+ }else if(b.dataset.key){
+  const multi=b.closest('.multi')||b.closest('.map'),was=b.getAttribute('aria-pressed')==='true';
+  if(!multi)group(b.dataset.key).forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed',String(!multi||!was));update();
+ }
+});
+form.addEventListener('input',update);
+function check(v){switch(i){case 0:{if(eq(v.a,11.25)&&eq(v.b,11.55))return '起點與終點填反了。1號孔 的地盤高是 12.40 m。';if(eq(v.a,11.45)||eq(v.b,11.15))return '本題算到管頂就停，不要再扣掉 100 mm 管徑。';if(!eq(v.a,11.55))return '1號孔 地盤高 12.40 m，從地面往下到管頂是 0.85 m。請兩者相減。';if(!eq(v.b,11.25))return '2號孔 的地盤高為 12.10 m。扣除的是 2號孔 的埋深，不是管徑。';break;}
+case 1:{if(v.low==='same')return '相同的是埋深，兩端地盤高不同，管頂也有高差。';if(v.low!=='b')return '請比較 11.55 m 和 11.25 m，較小的才是低端。';if(eq(v.delta,30))return '差值若用公分算，請除以 100 換成公尺後再填。';if(!eq(v.delta,0.30))return '以高端管頂高程減去低端管頂高程。這一欄用公尺。';break;}}}
+form.onsubmit=e=>{
+ e.preventDefault();if(!data.steps[i])return;
+ const v=values(),msg=check(v);
+ if(msg){const el=$('#feedback');el.textContent=msg;el.hidden=false;el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});return}
+ historyLab[i]=v;i++;render(true);
+};
+render();
+</script></body></html>
