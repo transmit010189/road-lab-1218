@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習3｜電腦網頁模擬｜新北｜編號重複，先查再改</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
+article{padding:10px}h3{background:var(--soft);color:var(--accent);font-size:16px;margin:14px 0 6px;padding:7px 9px;border-left:4px solid var(--accent)}p{margin:9px 0}.bar{justify-content:center;margin:12px 0}button{font:inherit;max-width:100%;min-width:0;border:1px solid #a4b6c5;background:white;color:#143555;border-radius:6px;padding:7px 12px;min-height:44px;touch-action:manipulation;cursor:pointer;font-weight:600;overflow-wrap:anywhere}button:active{filter:brightness(.85)}button.primary{background:var(--accent);color:white;border-color:transparent;padding:9px 26px;font-size:17px}button:focus-visible{outline:3px solid #e89035}
+.note{background:#fff4bf;color:#603f00;padding:8px 11px;font-size:15px;border-radius:4px}.ok{color:#075f51;background:#d8f4e8;padding:11px;font-weight:bold;font-size:18px}.red{color:#b12b17;font-weight:700}.green{color:#075f51;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px;background:white}td,th{padding:7px 5px;border:1px solid #c7d5dd;text-align:center;overflow-wrap:anywhere}th{background:var(--accent);color:white}tr:nth-child(even){background:var(--soft)}
+dialog{width:min(94%,465px);border:none;padding:16px;color:#153751;border-radius:8px;max-height:89dvh;overflow:auto;font-size:17px}dialog::backdrop{background:#071623ac}dialog h3{margin-top:0}
+#tool{position:sticky;top:0;z-index:30;background:#794114;color:white;font:bold 14px/1.4 "Microsoft JhengHei",sans-serif;padding:9px 12px;text-align:center;letter-spacing:.025em}#tool.desk{background:#264563}#tool.city{background:#3c4a57}
+.labtitle{font-size:19px;margin:8px 0;color:#075f68;font-weight:700}
+.q{font-weight:700;font-size:17px;margin:14px 0 7px;color:#123a5a}.q .n{display:inline-block;background:#e35a13;color:white;border-radius:12px;padding:0 9px;margin-right:6px;font-size:15px}
+.choices{display:grid;gap:8px}.choices button{text-align:left;min-height:50px;font-size:17px;padding:10px 14px}.choices button.on{background:#075f51;color:white;border-color:#075f51}.choices button.on:after{content:'  ✓'}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.card2{border:1px solid #c8d8e4;border-radius:6px;padding:8px 10px;background:#f7fafc}.card2 small{color:#5b6b77;display:block;font-size:13px}.big{font-size:24px;font-weight:700;color:#0b4f6c;line-height:1.3}
+.pic{display:block;width:100%;background:#edf6f9;border-radius:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}.steps div{padding:8px 2px;text-align:center;font-size:14px;font-weight:700;border-radius:4px;background:#e4e9ee;color:#5b6b77}.steps .done{background:#cfe9df;color:#075f51}.steps .now{background:#f2a900;color:#1b2a38}
+#finger{position:fixed;z-index:9999;width:46px;height:46px;border:4px solid #ff5511;background:#ffb03a66;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;display:none}
+@media(max-width:360px){article{padding:6px}header{font-size:16px}.big{font-size:21px}.choices button{font-size:16px}}</style><body><main><div id="tool">電腦網頁模擬｜非正式介面</div><footer></footer><header></header><article></article></main><dialog></dialog><div id=finger></div>
+<script>
+const $=s=>document.querySelector(s),D=$('dialog'),V={},fn=[]
+let draw
+function ev(f){return 'onclick="fn['+(fn.push(f)-1)+']()"'}
+function B(n,f,c=''){return '<button class="'+c+'" '+ev(f)+'>'+n+'</button>'}
+const P=(n,f)=>B(n,f,'primary'),bar=(...x)=>'<div class=bar>'+x.join('')+'</div>',H=x=>'<h3>'+x+'</h3>',note=x=>'<div class=note>'+x+'</div>',ok=x=>'<div class=ok>✓ '+x+'</div>',Q=(n,x)=>'<div class=q><span class=n>'+n+'</span>'+x+'</div>'
+function table(head,rows){return '<table><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function pop(x){D.innerHTML=x+bar(B('關閉',()=>D.close()));if(!D.open)D.showModal()}
+function go(f){draw=f;D.close();f();scrollTo(0,0)}
+function redraw(){D.close();draw()}
+// 選項：k=欄位，a=[[文字,值,錯誤說明或空]]
+function pick(k,a){return '<div class=choices data-k="'+k+'">'+a.map(([t,v,why])=>B(t,()=>{if(why){V[k]='';pop(H('再想一下')+'<p>'+why+'</p>');return}V[k]=v;redraw()},V[k]===v?'on':'')).join('')+'</div>'}
+function screen(title,html){$('#tool').className=toolClass;$('#tool').textContent=toolName
+ $('footer').innerHTML='練習 '+no+' · 模擬，不會送出'+B('工作單',()=>pop(H(labName)+'<p>'+task+'</p>'))+B('重做',()=>location.reload())
+ $('header').innerHTML=B('‹',()=>pop('<p>'+task+'</p>'))+title+'<span></span>';$('article').innerHTML=html}
+function done(title,html){D.close();draw=()=>done(title,html);screen('作業紀錄',ok(title)+html+bar(P('重新操作',()=>location.reload())));scrollTo(0,0)}
+function start(){go(home);pop(H('第 4 堂・練習 '+no)+'<p class=labtitle>'+labName+'</p><p>'+task+'</p>'+bar(P('開始練習',()=>D.close())))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open)D.close()})
+const no=3,toolName='電腦網頁模擬｜非正式介面',toolClass='desk',labName='新北｜編號重複，先查再改',task='上傳前按「GML 檢核」，跳出「識別碼已存在：給水01」，「下一步」按鈕不見了。你查過照片和舊圖：資料庫裡的給水01，就是這次施工的同一條舊管，這次只改屬性。'
+
+function home(){screen('圖資上傳　GML 檢核',table('識別碼|檢核結果',[['給水01','<span class=red>識別碼已存在</span>']])+'<p>'+note('「下一步」按鈕不見了：編號重複時，系統會擋住。')+'</p>'+
+ H('查過了：同一條舊管，只改屬性')+Q(1,'這一筆要怎麼處理？')+pick('act',[['修改原來那一筆（編號不動）','edit',''],['換一個新的編號','new','同一條管換新編號，資料庫會變成兩條管，前後的歷程也接不起來。同一條，就用「修改」。'],['新增一筆','add','新增會讓圖上多出一條管。桃園的退件案例，就是維修卻用了「新增」。']])+
+ bar(P('重新匯出',()=>V.act?go(file):pop('<p>先選處理方式。</p>'))))}
+function file(){const res=V.chk?table('檢核項目|結果',[['識別碼','<span class=green>未發現重複碼</span>']]):''
+ screen('重新上傳',ok('已改成「修改」，匯出新檔')+Q(2,'選擇要上傳的檔案')+pick('f',[['新北01_給水01_01.gml（上次的檔）','01','這是上次被擋下來的舊檔，選了還是會出現「已存在」。看清楚檔名最後兩碼。'],['新北01_給水01_02.gml（剛匯出）','02','']])+
+ Q(3,'上傳之前，先檢核')+bar(B('GML 檢核',()=>{if(!V.f)return pop('<p>先選檔案。</p>');V.chk=1;redraw()}))+res+
+ (V.chk?bar(P('下一步',()=>done('檢核通過，「下一步」回來了',table('項目|結果',[['處理方式','修改原來那一筆'],['上傳檔案','新北01_給水01_02.gml'],['GML 檢核','未發現重複碼']])+'<p>'+note('先查是不是同一條管，再決定改還是新增。改好後，選新檔再檢核一次。')+'</p>'))):''))}
+
+start()
+</script></body></html>

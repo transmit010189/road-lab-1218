@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習2｜課堂圖資核對｜新北｜在改深的點，把管線切成兩段</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
+article{padding:10px}h3{background:var(--soft);color:var(--accent);font-size:16px;margin:14px 0 6px;padding:7px 9px;border-left:4px solid var(--accent)}p{margin:9px 0}.bar{justify-content:center;margin:12px 0}button{font:inherit;max-width:100%;min-width:0;border:1px solid #a4b6c5;background:white;color:#143555;border-radius:6px;padding:7px 12px;min-height:44px;touch-action:manipulation;cursor:pointer;font-weight:600;overflow-wrap:anywhere}button:active{filter:brightness(.85)}button.primary{background:var(--accent);color:white;border-color:transparent;padding:9px 26px;font-size:17px}button:focus-visible{outline:3px solid #e89035}
+.note{background:#fff4bf;color:#603f00;padding:8px 11px;font-size:15px;border-radius:4px}.ok{color:#075f51;background:#d8f4e8;padding:11px;font-weight:bold;font-size:18px}.red{color:#b12b17;font-weight:700}.green{color:#075f51;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px;background:white}td,th{padding:7px 5px;border:1px solid #c7d5dd;text-align:center;overflow-wrap:anywhere}th{background:var(--accent);color:white}tr:nth-child(even){background:var(--soft)}
+dialog{width:min(94%,465px);border:none;padding:16px;color:#153751;border-radius:8px;max-height:89dvh;overflow:auto;font-size:17px}dialog::backdrop{background:#071623ac}dialog h3{margin-top:0}
+#tool{position:sticky;top:0;z-index:30;background:#794114;color:white;font:bold 14px/1.4 "Microsoft JhengHei",sans-serif;padding:9px 12px;text-align:center;letter-spacing:.025em}#tool.desk{background:#264563}#tool.city{background:#3c4a57}
+.labtitle{font-size:19px;margin:8px 0;color:#075f68;font-weight:700}
+.q{font-weight:700;font-size:17px;margin:14px 0 7px;color:#123a5a}.q .n{display:inline-block;background:#e35a13;color:white;border-radius:12px;padding:0 9px;margin-right:6px;font-size:15px}
+.choices{display:grid;gap:8px}.choices button{text-align:left;min-height:50px;font-size:17px;padding:10px 14px}.choices button.on{background:#075f51;color:white;border-color:#075f51}.choices button.on:after{content:'  ✓'}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.card2{border:1px solid #c8d8e4;border-radius:6px;padding:8px 10px;background:#f7fafc}.card2 small{color:#5b6b77;display:block;font-size:13px}.big{font-size:24px;font-weight:700;color:#0b4f6c;line-height:1.3}
+.pic{display:block;width:100%;background:#edf6f9;border-radius:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}.steps div{padding:8px 2px;text-align:center;font-size:14px;font-weight:700;border-radius:4px;background:#e4e9ee;color:#5b6b77}.steps .done{background:#cfe9df;color:#075f51}.steps .now{background:#f2a900;color:#1b2a38}
+#finger{position:fixed;z-index:9999;width:46px;height:46px;border:4px solid #ff5511;background:#ffb03a66;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;display:none}
+@media(max-width:360px){article{padding:6px}header{font-size:16px}.big{font-size:21px}.choices button{font-size:16px}}</style><body><main><div id="tool">課堂圖資核對｜非系統畫面</div><footer></footer><header></header><article></article></main><dialog></dialog><div id=finger></div>
+<script>
+const $=s=>document.querySelector(s),D=$('dialog'),V={},fn=[]
+let draw
+function ev(f){return 'onclick="fn['+(fn.push(f)-1)+']()"'}
+function B(n,f,c=''){return '<button class="'+c+'" '+ev(f)+'>'+n+'</button>'}
+const P=(n,f)=>B(n,f,'primary'),bar=(...x)=>'<div class=bar>'+x.join('')+'</div>',H=x=>'<h3>'+x+'</h3>',note=x=>'<div class=note>'+x+'</div>',ok=x=>'<div class=ok>✓ '+x+'</div>',Q=(n,x)=>'<div class=q><span class=n>'+n+'</span>'+x+'</div>'
+function table(head,rows){return '<table><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function pop(x){D.innerHTML=x+bar(B('關閉',()=>D.close()));if(!D.open)D.showModal()}
+function go(f){draw=f;D.close();f();scrollTo(0,0)}
+function redraw(){D.close();draw()}
+// 選項：k=欄位，a=[[文字,值,錯誤說明或空]]
+function pick(k,a){return '<div class=choices data-k="'+k+'">'+a.map(([t,v,why])=>B(t,()=>{if(why){V[k]='';pop(H('再想一下')+'<p>'+why+'</p>');return}V[k]=v;redraw()},V[k]===v?'on':'')).join('')+'</div>'}
+function screen(title,html){$('#tool').className=toolClass;$('#tool').textContent=toolName
+ $('footer').innerHTML='練習 '+no+' · 模擬，不會送出'+B('工作單',()=>pop(H(labName)+'<p>'+task+'</p>'))+B('重做',()=>location.reload())
+ $('header').innerHTML=B('‹',()=>pop('<p>'+task+'</p>'))+title+'<span></span>';$('article').innerHTML=html}
+function done(title,html){D.close();draw=()=>done(title,html);screen('作業紀錄',ok(title)+html+bar(P('重新操作',()=>location.reload())));scrollTo(0,0)}
+function start(){go(home);pop(H('第 4 堂・練習 '+no)+'<p class=labtitle>'+labName+'</p><p>'+task+'</p>'+bar(P('開始練習',()=>D.close())))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open)D.close()})
+const no=2,toolName='課堂圖資核對｜非系統畫面',toolClass='',labName='新北｜在改深的點，把管線切成兩段',task='給水02 從第 1 點到第 6 點。現場紀錄寫：第 4 點（24 m）以後，埋深從 0.85 變成 1.20。一段只能填一個起點深度和一個終點深度，所以要在改深的點切開。'
+
+const X=[24,82,170,206,258,306],M=[0,8,20,24,30,36]
+function side(cut){let s='<svg class=pic viewBox="0 0 330 160" aria-label="給水02 縱斷面"><rect width="330" height="160" fill="#edf6f9"/><path d="M0 40H330V160H0Z" fill="#e3d7bd"/><path d="M0 40H330" stroke="#5b4a2a" stroke-width="3"/><text x="8" y="30" font-size="13" fill="#5b4a2a">地面</text>'
+ const a=cut?'#00796b':'#175492',b=cut?'#c8321e':'#175492'
+ s+='<path d="M'+X[0]+' 78H'+X[3]+'" stroke="'+a+'" stroke-width="8"/><path d="M'+X[3]+' 78V112H'+X[5]+'" fill="none" stroke="'+b+'" stroke-width="8"/>'
+ X.forEach((x,k)=>{const y=k<3?78:k===3?78:112;s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(cut&&k===3?'#f2a900':'#1b2a38')+'"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" font-size="14" font-weight="700">'+(k+1)+'</text><text x="'+x+'" y="150" text-anchor="middle" font-size="12">'+M[k]+'m</text>'})
+ if(cut)s+='<text x="60" y="104" font-size="13" font-weight="700" fill="#00796b">前段 0.85</text><text x="236" y="136" font-size="13" font-weight="700" fill="#c8321e">後段 1.20</text>'
+ return s+'</svg>'}
+function home(){screen('給水02　找改深的點',side(false)+table('點號|里程|埋深',[['1','0 m','0.85'],['2','8 m','0.85'],['3','20 m','0.85'],['<b>4</b>','<b>24 m</b>','<b class=red>0.85 → 1.20</b>'],['5','30 m','1.20'],['6','36 m','1.20']])+
+ Q(1,'要從哪一點切開？')+pick('p',[['第 3 點','3','第 3 點前後的埋深都是 0.85，深度沒有變。'],['第 4 點','4',''],['第 5 點','5','第 5 點前後都是 1.20，改深發生在更前面。']])+bar(P('下一步',()=>V.p?go(seg):pop('<p>先選一個點。</p>'))))}
+function seg(){screen('切成兩段',side(true)+
+ Q(2,'前段的終點')+pick('a',[['第 3 點','3','前段終點選第 3 點，第 3 到第 4 點中間就空了一段。'],['第 4 點','4','']])+
+ Q(3,'後段的起點')+pick('b',[['第 4 點','4',''],['第 5 點','5','後段起點選第 5 點，第 4 到第 5 點中間就空了一段。']])+
+ bar(P('核對',()=>V.a&&V.b?done('兩段共用第 4 點，中間沒有縫',side(true)+table('段|起點|終點|埋深',[['前段','第 1 點','第 4 點','0.85 → 0.85'],['後段','第 4 點','第 6 點','1.20 → 1.20']])+'<p>'+note('前段的終點，就是後段的起點。兩個選單選同一點。')+'</p>'):pop('<p>兩個選單都選好，再按核對。</p>'))))}
+
+start()
+</script></body></html>
