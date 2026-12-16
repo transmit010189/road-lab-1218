@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習3｜電腦網頁模擬｜新北｜編號重複，先查再改</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習3｜課堂圖資核對｜新北｜埋深都是 0.85，管子平不平？</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
 article{padding:10px}h3{background:var(--soft);color:var(--accent);font-size:16px;margin:14px 0 6px;padding:7px 9px;border-left:4px solid var(--accent)}p{margin:9px 0}.bar{justify-content:center;margin:12px 0}button{font:inherit;max-width:100%;min-width:0;border:1px solid #a4b6c5;background:white;color:#143555;border-radius:6px;padding:7px 12px;min-height:44px;touch-action:manipulation;cursor:pointer;font-weight:600;overflow-wrap:anywhere}button:active{filter:brightness(.85)}button.primary{background:var(--accent);color:white;border-color:transparent;padding:9px 26px;font-size:17px}button:focus-visible{outline:3px solid #e89035}
 .note{background:#fff4bf;color:#603f00;padding:8px 11px;font-size:15px;border-radius:4px}.ok{color:#075f51;background:#d8f4e8;padding:11px;font-weight:bold;font-size:18px}.red{color:#b12b17;font-weight:700}.green{color:#075f51;font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px;background:white}td,th{padding:7px 5px;border:1px solid #c7d5dd;text-align:center;overflow-wrap:anywhere}th{background:var(--accent);color:white}tr:nth-child(even){background:var(--soft)}
@@ -11,7 +11,7 @@ dialog{width:min(94%,465px);border:none;padding:16px;color:#153751;border-radius
 .pic{display:block;width:100%;background:#edf6f9;border-radius:4px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}.steps div{padding:8px 2px;text-align:center;font-size:14px;font-weight:700;border-radius:4px;background:#e4e9ee;color:#5b6b77}.steps .done{background:#cfe9df;color:#075f51}.steps .now{background:#f2a900;color:#1b2a38}
 #finger{position:fixed;z-index:9999;width:46px;height:46px;border:4px solid #ff5511;background:#ffb03a66;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;display:none}
-@media(max-width:360px){article{padding:6px}header{font-size:16px}.big{font-size:21px}.choices button{font-size:16px}}</style><body><main><div id="tool">電腦網頁模擬｜非正式介面</div><footer></footer><header></header><article></article></main><dialog></dialog><div id=finger></div>
+@media(max-width:360px){article{padding:6px}header{font-size:16px}.big{font-size:21px}.choices button{font-size:16px}}</style><body><main><div id="tool">課堂圖資核對｜非系統畫面</div><footer></footer><header></header><article></article></main><dialog></dialog><div id=finger></div>
 <script>
 const $=s=>document.querySelector(s),D=$('dialog'),V={},fn=[]
 let draw
@@ -30,15 +30,20 @@ function screen(title,html){$('#tool').className=toolClass;$('#tool').textConten
 function done(title,html){D.close();draw=()=>done(title,html);screen('作業紀錄',ok(title)+html+bar(P('重新操作',()=>location.reload())));scrollTo(0,0)}
 function start(){go(home);pop(H('第 4 堂・練習 '+no)+'<p class=labtitle>'+labName+'</p><p>'+task+'</p>'+bar(P('開始練習',()=>D.close())))}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open)D.close()})
-const no=3,toolName='電腦網頁模擬｜非正式介面',toolClass='desk',labName='新北｜編號重複，先查再改',task='上傳前按「GML 檢核」，跳出「識別碼已存在：給水01」，「下一步」按鈕不見了。你查過照片和舊圖：資料庫裡的給水01，就是這次施工的同一條舊管，這次只改屬性。'
+const no=3,toolName='課堂圖資核對｜非系統畫面',toolClass='',labName='新北｜埋深都是 0.85，管子平不平？',task='給水02 的第 2 點和第 3 點，埋深都是 0.85 m。H 欄填的是各點量到的正高。看系統畫出來的剖面，判斷管子有沒有坡度。'
 
-function home(){screen('圖資上傳　GML 檢核',table('識別碼|檢核結果',[['給水01','<span class=red>識別碼已存在</span>']])+'<p>'+note('「下一步」按鈕不見了：編號重複時，系統會擋住。')+'</p>'+
- H('查過了：同一條舊管，只改屬性')+Q(1,'這一筆要怎麼處理？')+pick('act',[['修改原來那一筆（編號不動）','edit',''],['換一個新的編號','new','同一條管換新編號，資料庫會變成兩條管，前後的歷程也接不起來。同一條，就用「修改」。'],['新增一筆','add','新增會讓圖上多出一條管。桃園的退件案例，就是維修卻用了「新增」。']])+
- bar(P('重新匯出',()=>V.act?go(file):pop('<p>先選處理方式。</p>'))))}
-function file(){const res=V.chk?table('檢核項目|結果',[['識別碼','<span class=green>未發現重複碼</span>']]):''
- screen('重新上傳',ok('已改成「修改」，匯出新檔')+Q(2,'選擇要上傳的檔案')+pick('f',[['新北01_給水01_01.gml（上次的檔）','01','這是上次被擋下來的舊檔，選了還是會出現「已存在」。看清楚檔名最後兩碼。'],['新北01_給水01_02.gml（剛匯出）','02','']])+
- Q(3,'上傳之前，先檢核')+bar(B('GML 檢核',()=>{if(!V.f)return pop('<p>先選檔案。</p>');V.chk=1;redraw()}))+res+
- (V.chk?bar(P('下一步',()=>done('檢核通過，「下一步」回來了',table('項目|結果',[['處理方式','修改原來那一筆'],['上傳檔案','新北01_給水01_02.gml'],['GML 檢核','未發現重複碼']])+'<p>'+note('先查是不是同一條管，再決定改還是新增。改好後，選新檔再檢核一次。')+'</p>'))):''))}
+function gy(x){return 46+30*x/330}
+function prof(){let s='<svg class=pic viewBox="0 0 330 170" aria-label="系統畫出的剖面"><rect width="330" height="170" fill="#edf6f9"/><path d="M0 46L330 76V170H0Z" fill="#e3d7bd"/><path d="M0 46L330 76" stroke="#5b4a2a" stroke-width="3"/>'
+ s+='<path d="M0 '+(gy(0)+55)+'L330 '+(gy(330)+55)+'" stroke="#00796b" stroke-width="9"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#c8321e"/></marker></defs>'
+ ;[[60,'第 2 點','12.738'],[270,'第 3 點','12.438']].forEach(([x,n,h])=>{const y=gy(x);s+='<path d="M'+x+' '+(y+3)+'V'+(y+46)+'" stroke="#c8321e" stroke-width="3" marker-end="url(#a)"/><text x="'+(x+8)+'" y="'+(y+33)+'" font-size="13" font-weight="700" fill="#c8321e">0.85</text><text x="'+x+'" y="'+(y-10)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f6c">'+n+' H '+h+'</text>'})
+ return s+'<text x="10" y="160" font-size="13" fill="#1b2a38">綠色：系統用 H 和埋深畫出的管子</text></svg>'}
+function home(){screen('給水02　兩個點',
+ table('點號|H 正高 m|埋深 m',[['第 2 點','12.738','0.85'],['第 3 點','12.438','0.85']])+
+ Q(1,'管子在地下多深，要不要自己算？')+pick('c',[['不用，H 和埋深填好，系統會算','no',''],['要，先算好管頂再填進 H','yes','自己先減了再填，系統會再扣一次，管子就被扣兩次。H 只填量到的正高。']])+
+ bar(P('看剖面',()=>V.c?go(view):pop('<p>先選一個答案。</p>'))))}
+function view(){screen('系統畫出的剖面',prof()+
+ Q(2,'系統畫出來的管子？')+pick('s',[['平的','flat','埋深一樣，只代表離地面一樣遠。地面斜，管子也跟著斜。'],['跟著地面，往第 3 點低 0.30 m','down',''],['往第 2 點低','up','第 2 點的地面比較高（12.738），第 3 點比較低（12.438）。管子跟著地面走。']])+
+ bar(P('完成',()=>V.s?done('系統畫出坡度：往第 3 點低 0.30 m',prof()+table('點號|H 正高|埋深',[['第 2 點','12.738 m','0.85 m'],['第 3 點','12.438 m','0.85 m']])+'<p>'+note('每一點的 H 填實測正高、埋深填對，系統就會畫出坡度。污水管靠重力流，最在意坡度。')+'</p>'):pop('<p>先選一個答案。</p>'))))}
 
 start()
 </script></body></html>

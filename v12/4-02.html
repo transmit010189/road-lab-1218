@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習2｜課堂圖資核對｜新北｜在改深的點，把管線切成兩段</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習2｜課堂圖資核對｜新北｜H 欄都是 0.00，先查再改</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
 article{padding:10px}h3{background:var(--soft);color:var(--accent);font-size:16px;margin:14px 0 6px;padding:7px 9px;border-left:4px solid var(--accent)}p{margin:9px 0}.bar{justify-content:center;margin:12px 0}button{font:inherit;max-width:100%;min-width:0;border:1px solid #a4b6c5;background:white;color:#143555;border-radius:6px;padding:7px 12px;min-height:44px;touch-action:manipulation;cursor:pointer;font-weight:600;overflow-wrap:anywhere}button:active{filter:brightness(.85)}button.primary{background:var(--accent);color:white;border-color:transparent;padding:9px 26px;font-size:17px}button:focus-visible{outline:3px solid #e89035}
 .note{background:#fff4bf;color:#603f00;padding:8px 11px;font-size:15px;border-radius:4px}.ok{color:#075f51;background:#d8f4e8;padding:11px;font-weight:bold;font-size:18px}.red{color:#b12b17;font-weight:700}.green{color:#075f51;font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px;background:white}td,th{padding:7px 5px;border:1px solid #c7d5dd;text-align:center;overflow-wrap:anywhere}th{background:var(--accent);color:white}tr:nth-child(even){background:var(--soft)}
@@ -30,21 +30,18 @@ function screen(title,html){$('#tool').className=toolClass;$('#tool').textConten
 function done(title,html){D.close();draw=()=>done(title,html);screen('作業紀錄',ok(title)+html+bar(P('重新操作',()=>location.reload())));scrollTo(0,0)}
 function start(){go(home);pop(H('第 4 堂・練習 '+no)+'<p class=labtitle>'+labName+'</p><p>'+task+'</p>'+bar(P('開始練習',()=>D.close())))}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open)D.close()})
-const no=2,toolName='課堂圖資核對｜非系統畫面',toolClass='',labName='新北｜在改深的點，把管線切成兩段',task='給水02 從第 1 點到第 6 點。現場紀錄寫：第 4 點（24 m）以後，埋深從 0.85 變成 1.20。一段只能填一個起點深度和一個終點深度，所以要在改深的點切開。'
+const no=2,toolName='課堂圖資核對｜非系統畫面',toolClass='',labName='新北｜H 欄都是 0.00，先查再改',task='給水02 有三個點，H 欄都是 0.00。系統會拿你填的 H 跟地形高程（DTM）比，差 20 公分以上就列為疑義。先判斷 0.00 是什麼意思，再照手簿把第 3 點改對，寫好說明。'
 
-const X=[24,82,170,206,258,306],M=[0,8,20,24,30,36]
-function side(cut){let s='<svg class=pic viewBox="0 0 330 160" aria-label="給水02 縱斷面"><rect width="330" height="160" fill="#edf6f9"/><path d="M0 40H330V160H0Z" fill="#e3d7bd"/><path d="M0 40H330" stroke="#5b4a2a" stroke-width="3"/><text x="8" y="30" font-size="13" fill="#5b4a2a">地面</text>'
- const a=cut?'#00796b':'#175492',b=cut?'#c8321e':'#175492'
- s+='<path d="M'+X[0]+' 78H'+X[3]+'" stroke="'+a+'" stroke-width="8"/><path d="M'+X[3]+' 78V112H'+X[5]+'" fill="none" stroke="'+b+'" stroke-width="8"/>'
- X.forEach((x,k)=>{const y=k<3?78:k===3?78:112;s+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(cut&&k===3?'#f2a900':'#1b2a38')+'"/><text x="'+x+'" y="'+(y-14)+'" text-anchor="middle" font-size="14" font-weight="700">'+(k+1)+'</text><text x="'+x+'" y="150" text-anchor="middle" font-size="12">'+M[k]+'m</text>'})
- if(cut)s+='<text x="60" y="104" font-size="13" font-weight="700" fill="#00796b">前段 0.85</text><text x="236" y="136" font-size="13" font-weight="700" fill="#c8321e">後段 1.20</text>'
- return s+'</svg>'}
-function home(){screen('給水02　找改深的點',side(false)+table('點號|里程|埋深',[['1','0 m','0.85'],['2','8 m','0.85'],['3','20 m','0.85'],['<b>4</b>','<b>24 m</b>','<b class=red>0.85 → 1.20</b>'],['5','30 m','1.20'],['6','36 m','1.20']])+
- Q(1,'要從哪一點切開？')+pick('p',[['第 3 點','3','第 3 點前後的埋深都是 0.85，深度沒有變。'],['第 4 點','4',''],['第 5 點','5','第 5 點前後都是 1.20，改深發生在更前面。']])+bar(P('下一步',()=>V.p?go(seg):pop('<p>先選一個點。</p>'))))}
-function seg(){screen('切成兩段',side(true)+
- Q(2,'前段的終點')+pick('a',[['第 3 點','3','前段終點選第 3 點，第 3 到第 4 點中間就空了一段。'],['第 4 點','4','']])+
- Q(3,'後段的起點')+pick('b',[['第 4 點','4',''],['第 5 點','5','後段起點選第 5 點，第 4 到第 5 點中間就空了一段。']])+
- bar(P('核對',()=>V.a&&V.b?done('兩段共用第 4 點，中間沒有縫',side(true)+table('段|起點|終點|埋深',[['前段','第 1 點','第 4 點','0.85 → 0.85'],['後段','第 4 點','第 6 點','1.20 → 1.20']])+'<p>'+note('前段的終點，就是後段的起點。兩個選單選同一點。')+'</p>'):pop('<p>兩個選單都選好，再按核對。</p>'))))}
+function home(){screen('給水02　圖資欄位',
+ table('點號|H 正高 m|埋深 m',[['第 1 點','<b class=red>0.00</b>','0.85'],['第 2 點','<b class=red>0.00</b>','0.85'],['第 3 點','<b class=red>0.00</b>','0.85']])+
+ '<p>'+note('系統疑義：第 3 點 H 坐標 0.00，對比 DTM 12.41 m，相差 20 公分以上，請確認。')+'</p>'+
+ Q(1,'H 全是 0.00，代表什麼？')+pick('m',[['沒有填，要回頭查','none',''],['這條路跟海平面一樣高','sea','真的跟海平面一樣高，這條路早就淹水了。0.00 不是量到的數字，是沒有填。'],['系統之後會自己補','auto','系統不會幫你補 H。它只會拿 H 去跟地形高程比，差太多就列為疑義。']])+
+ bar(P('下一步',()=>V.m?go(fix):pop('<p>先選一個答案。</p>'))))}
+function fix(){screen('第 3 點　改 H 欄',
+ H('手上的證據')+'<div class=ev><div class=card2><small>讀數照　第 3 點 FIX</small><div class=big>H 12.438 m</div><small>測量的正高（地盤高）</small></div><div class=card2><small>埋深照　尺讀 85 cm</small><div class=big>0.85 m</div><small>這一格本來就對</small></div></div>'+
+ Q(2,'第 3 點的 H 改成？')+pick('h',[['12.438','12.438',''],['11.588','11.588','11.588 是先減掉埋深的數字。H 只填量到的正高，埋深另填，系統會自己算。'],['0.85','0.85','0.85 是埋深，不是 H。']])+
+ Q(3,'疑義說明寫哪一句？')+pick('r',[['已確認。','A','只寫「已確認」，審查的人不知道你查了什麼、改了什麼。'],['原 H 為 0.00（未填），已依測量手簿改為正高 12.438 m。','B','']])+
+ bar(P('儲存',()=>V.h&&V.r?done('第 3 點 H 改為 12.438，說明已寫好',table('項目|內容',[['H 正高','0.00 → 12.438 m'],['埋深','0.85 m（不用改）'],['疑義說明','原 H 未填，已依手簿改正']])+'<p>'+note('看到空的、0、每一點都一樣，都要停下來查。H 填量到的正高，埋深另填，系統自己算。')+'</p>'):pop('<p>兩題都選好，再按儲存。</p>'))))}
 
 start()
 </script></body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習4｜電腦網頁模擬｜新北｜回覆疑義，上傳後追到核備</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第4堂 練習4｜課堂圖資核對｜新北｜繞過電箱，找出兩個轉折</title><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#dfe6ed;color:#152b41;font:16px/1.5 Arial,"Microsoft JhengHei",sans-serif;--accent:#175492;--bar:#badbff;--soft:#e7f2ff}main{max-width:490px;margin:auto;min-height:100svh;background:white;box-shadow:0 0 25px #18293522}header,footer,.bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header{background:linear-gradient(white,var(--bar));padding:8px;font-size:18px;justify-content:space-between;font-weight:bold;text-align:center}header button{color:inherit;background:transparent;border:0;font-size:22px}footer{background:#122c41;color:white;justify-content:space-between;font-size:13px;padding:6px 10px}footer button{font-size:14px;padding:3px 9px;min-height:30px;background:transparent;color:white;border-color:#8da2b4}
 article{padding:10px}h3{background:var(--soft);color:var(--accent);font-size:16px;margin:14px 0 6px;padding:7px 9px;border-left:4px solid var(--accent)}p{margin:9px 0}.bar{justify-content:center;margin:12px 0}button{font:inherit;max-width:100%;min-width:0;border:1px solid #a4b6c5;background:white;color:#143555;border-radius:6px;padding:7px 12px;min-height:44px;touch-action:manipulation;cursor:pointer;font-weight:600;overflow-wrap:anywhere}button:active{filter:brightness(.85)}button.primary{background:var(--accent);color:white;border-color:transparent;padding:9px 26px;font-size:17px}button:focus-visible{outline:3px solid #e89035}
 .note{background:#fff4bf;color:#603f00;padding:8px 11px;font-size:15px;border-radius:4px}.ok{color:#075f51;background:#d8f4e8;padding:11px;font-weight:bold;font-size:18px}.red{color:#b12b17;font-weight:700}.green{color:#075f51;font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px;background:white}td,th{padding:7px 5px;border:1px solid #c7d5dd;text-align:center;overflow-wrap:anywhere}th{background:var(--accent);color:white}tr:nth-child(even){background:var(--soft)}
@@ -11,7 +11,7 @@ dialog{width:min(94%,465px);border:none;padding:16px;color:#153751;border-radius
 .pic{display:block;width:100%;background:#edf6f9;border-radius:4px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0}.steps div{padding:8px 2px;text-align:center;font-size:14px;font-weight:700;border-radius:4px;background:#e4e9ee;color:#5b6b77}.steps .done{background:#cfe9df;color:#075f51}.steps .now{background:#f2a900;color:#1b2a38}
 #finger{position:fixed;z-index:9999;width:46px;height:46px;border:4px solid #ff5511;background:#ffb03a66;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;display:none}
-@media(max-width:360px){article{padding:6px}header{font-size:16px}.big{font-size:21px}.choices button{font-size:16px}}</style><body><main><div id="tool">電腦網頁模擬｜非正式介面</div><footer></footer><header></header><article></article></main><dialog></dialog><div id=finger></div>
+@media(max-width:360px){article{padding:6px}header{font-size:16px}.big{font-size:21px}.choices button{font-size:16px}}</style><body><main><div id="tool">課堂圖資核對｜非系統畫面</div><footer></footer><header></header><article></article></main><dialog></dialog><div id=finger></div>
 <script>
 const $=s=>document.querySelector(s),D=$('dialog'),V={},fn=[]
 let draw
@@ -30,18 +30,21 @@ function screen(title,html){$('#tool').className=toolClass;$('#tool').textConten
 function done(title,html){D.close();draw=()=>done(title,html);screen('作業紀錄',ok(title)+html+bar(P('重新操作',()=>location.reload())));scrollTo(0,0)}
 function start(){go(home);pop(H('第 4 堂・練習 '+no)+'<p class=labtitle>'+labName+'</p><p>'+task+'</p>'+bar(P('開始練習',()=>D.close())))}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&D.open)D.close()})
-const no=4,toolName='電腦網頁模擬｜非正式介面',toolClass='desk',labName='新北｜回覆疑義，上傳後追到核備',task='GML 檢核留下 1 項疑義：給水02 與電信管交叉。你已調閱原始成果，兩管外緣高差 0.30 m，圖資與實測一致。請回覆疑義、上傳，再判斷進度。'
+const no=4,toolName='課堂圖資核對｜非系統畫面',toolClass='',labName='新北｜繞過電箱，找出兩個轉折',task='給水02 施工時遇到電箱，往旁邊繞了一段。圖上 A 到 E 五個點，埋深都是 0.85 m，沒有變。找出轉了方向的兩個點，再決定怎麼畫。'
 
-function steps(n){return '<div class=steps>'+['暫存','已上傳','待審查','核備'].map((t,k)=>'<div class="'+(k<n?'done':k===n?'now':'')+'">'+t+'</div>').join('')+'</div>'}
-function home(){const saved=V.saved
- screen('GML 檢核回覆',table('識別碼|訊息|狀態',[['給水02','與電信管交叉，請確認',saved?'<span class=green>已確認</span>':'<span class=red>待回覆</span>']])+
- (saved?ok('疑義已回覆')+H('四項都處理好了')+table('項目|狀態',[['3D 位相檢核','✓'],['GML 檢核回覆','✓ 已確認'],['量測照片對應','✓ 第 3 點'],['施測資訊','✓']])+bar(P('上傳',()=>go(stat))):
- Q(1,'選一句審查的人看得懂的說明')+pick('r',[['已確認，資料無誤。','A','只寫「已確認」，沒有寫哪裡、查了什麼。審查的人沒辦法照著再查一次。'],['給水02 交叉處，已調閱原始成果，兩管外緣高差 0.30 m，圖資與實測一致。','B','']])+
- Q(2,'查過了，才打勾')+'<div class=choices>'+B('確認正確（打勾就是你保證）',()=>{V.c=!V.c;redraw()},V.c?'on':'')+'</div>'+
- bar(P('儲存',()=>V.r&&V.c?(V.saved=1,redraw()):pop('<p>選好說明、打勾，再按儲存。</p>')))))}
-function stat(){screen('上傳紀錄',ok('上傳完成，待路權機關審查')+steps(2)+
- Q(3,'進度表可以寫「完成」了嗎？')+pick('s',[['可以，已經上傳了','y','畫面寫的是「待路權機關審查」，還沒有核備。核備後才會併入資料庫。'],['還不行，要追到核備','n','']])+
- bar(P('記下來',()=>V.s?done('記下：新北01 停在「待審查」，要追到核備',steps(2)+table('案號|現在哪一格|誰要追',[['新北01','待審查','內業　林員']])+'<p>'+note('按下上傳還沒結束。走到「核備」，才可以寫完成。')+'</p>'):pop('<p>先選一個答案。</p>'))))}
+const PT={A:[25,118],B:[110,118],C:[145,90],D:[180,62],E:[305,62]},LB={A:[25,142],B:[110,142],C:[130,80],D:[180,46],E:[305,46]}
+function plan(hit){let s='<svg class=pic viewBox="0 0 330 170" aria-label="給水02 平面圖"><rect width="330" height="170" fill="#edf6f9"/><text x="10" y="20" font-size="13" fill="#5b6b77">平面圖（從上往下看）</text>'
+ s+='<path d="M25 118H305" stroke="#9fb3c3" stroke-width="3" stroke-dasharray="6 6"/><rect x="196" y="98" width="58" height="40" rx="4" fill="#8a96a3"/><text x="225" y="123" text-anchor="middle" font-size="13" fill="white" font-weight="700">電箱</text><text x="322" y="160" text-anchor="end" font-size="12" fill="#5b6b77">虛線：原設計</text>'
+ s+='<path d="M25 118L110 118L180 62L305 62" fill="none" stroke="#175492" stroke-width="7" stroke-linejoin="round"/>'
+ for(const k in PT){const [x,y]=PT[k],on=hit&&(k==='B'||k==='D');s+='<circle cx="'+x+'" cy="'+y+'" r="'+(on?11:8)+'" fill="'+(on?'#f2a900':'#1b2a38')+'" stroke="white" stroke-width="2"/><text x="'+LB[k][0]+'" y="'+LB[k][1]+'" text-anchor="middle" font-size="15" font-weight="700" fill="#123a5a">'+k+'</text>'}
+ return s+'</svg>'}
+function tapPt(k){const why={A:'A 是起點。要找的是中間轉了方向的點。',C:'C 在斜的那一段中間，前後方向一樣，不是轉折。',E:'E 是終點。要找的是中間轉了方向的點。'}[k]
+ if(why)return pop(H('再想一下')+'<p>'+why+'</p>');V['t'+k]=!V['t'+k];redraw()}
+function home(){screen('給水02　繞行段',plan(false)+
+ Q(1,'哪兩個點轉了方向？（點兩個）')+'<div class=choices data-k=t style="grid-template-columns:repeat(5,1fr)">'+'ABCDE'.split('').map(k=>B(k,()=>tapPt(k),V['t'+k]?'on':'')).join('')+'</div>'+
+ Q(2,'轉折的位置，用什麼畫上圖？')+pick('w',[['點號簿的實測點和照片','survey',''],['看照片，目測畫一下','guess','照片只告訴你有繞，沒有坐標。轉折要用實測的點畫。'],['照原本的設計圖畫直線','plan','設計圖是直的，現場繞過電箱。照設計圖畫，管子就穿過電箱了。']])+
+ Q(3,'埋深沒有變，要不要切成兩段？')+pick('n',[['不用，一筆就好，轉折處加點','one',''],['要，每個轉折都切開','cut','只有水平轉彎、深度沒變，加點就好。深度改變才要切開。']])+
+ bar(P('完成',()=>V.tB&&V.tD&&V.w&&V.n?done('B、D 兩個轉折已加點，一筆就好',plan(true)+table('點|為什麼要量',[['B','往旁邊轉，開始繞'],['D','繞過電箱，轉回原方向']])+'<p>'+note('只有水平轉彎、深度沒變：一筆就好，轉折處加點。深度改變，才要切成兩段。')+'</p>'):pop('<p>兩個轉折都點到、三題都選好，再按完成。</p>'))))}
 
 start()
 </script></body></html>
